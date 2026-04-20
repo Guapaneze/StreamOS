@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Dimensions } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, Dimensions, Platform } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Tv, Smartphone } from 'lucide-react-native';
 import MobileApp from '../App';
@@ -7,8 +7,12 @@ import TVApp from '../App.tv';
 
 const { width } = Dimensions.get('window');
 
+// Auto-detect TV and go straight to TV mode
+const isTV = Platform.isTV || Platform.OS === 'android';
+
 export default function Index() {
-  const [mode, setMode] = useState(null); // null = selection, 'mobile', 'tv'
+  // On TV devices, skip selection and go directly to TV mode
+  const [mode, setMode] = useState(isTV ? 'tv' : null); // null = selection, 'mobile', 'tv'
 
   if (mode === 'mobile') return <MobileApp />;
   if (mode === 'tv') return <TVApp />;
@@ -50,47 +54,63 @@ const styles = StyleSheet.create({
   },
   title: {
     color: '#e50914',
-    fontSize: 48,
-    fontWeight: 'bold',
-    marginBottom: 10,
+    fontSize: 56,
+    fontWeight: '800',
+    marginBottom: 12,
+    letterSpacing: -2,
   },
   subtitle: {
-    color: '#888',
+    color: 'rgba(255,255,255,0.45)',
     fontSize: 18,
-    marginBottom: 60,
+    marginBottom: 72,
+    letterSpacing: -0.3,
+    fontWeight: '400',
   },
   options: {
     flexDirection: width > 500 ? 'row' : 'column',
-    gap: 30,
+    gap: 24,
   },
   option: {
-    backgroundColor: 'rgba(30,30,30,0.9)',
-    padding: 40,
-    borderRadius: 20,
+    backgroundColor: 'rgba(28,28,35,0.85)',
+    padding: 44,
+    borderRadius: 28,
     alignItems: 'center',
-    width: 220,
+    width: 240,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.08)',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 16 },
+    shadowOpacity: 0.4,
+    shadowRadius: 32,
   },
   iconContainer: {
     width: 100,
     height: 100,
-    borderRadius: 50,
+    borderRadius: 28,
     backgroundColor: '#e50914',
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 20,
+    marginBottom: 24,
+    shadowColor: '#e50914',
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.4,
+    shadowRadius: 16,
   },
   iconContainerTV: {
     backgroundColor: '#3b82f6',
+    shadowColor: '#3b82f6',
   },
   optionTitle: {
     color: '#fff',
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginBottom: 8,
+    fontSize: 26,
+    fontWeight: '700',
+    marginBottom: 10,
+    letterSpacing: -0.5,
   },
   optionDesc: {
-    color: '#888',
+    color: 'rgba(255,255,255,0.45)',
     fontSize: 14,
     textAlign: 'center',
+    letterSpacing: -0.2,
   },
 });

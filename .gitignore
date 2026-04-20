@@ -18,6 +18,10 @@ expo-env.d.ts
 *.key
 *.mobileprovision
 
+# Signing secrets — never commit these
+android/keystore.properties
+android/app/streamos-release.keystore
+
 # Metro
 .metro-health-check*
 
@@ -38,6 +42,9 @@ yarn-error.*
 
 app-example
 
-# generated native folders
-/ios
-/android
+# Build outputs (release APKs are uploaded via GitHub Actions, not committed)
+android/app/build/
+android/build/
+
+# API test output (contains credentials)
+api-output/

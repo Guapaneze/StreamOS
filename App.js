@@ -238,7 +238,7 @@ const VodDetailModal = ({ item, type, onClose, toggleFavorite, isFavorite }) => 
             
             <Image source={{ uri: item.logo || 'https://via.placeholder.com/300' }} style={styles.modalImage} />
             
-            <Text style={styles.modalTitle}>{item.name}</Text>
+            <Text numberOfLines={2} style={styles.modalTitle}>{item.name}</Text>
             <View style={styles.metaRow}>
               <Text style={styles.matchText}>{item.rating} Match</Text>
               <Text style={styles.groupText}>{item.group}</Text>
@@ -264,8 +264,8 @@ const VodDetailModal = ({ item, type, onClose, toggleFavorite, isFavorite }) => 
                 {item.seasons[0].episodes.map((ep, idx) => (
                   <TouchableOpacity key={idx} style={styles.episodeRow} onPress={() => setPlay(true)}>
                     <Text style={styles.episodeNum}>{idx + 1}</Text>
-                    <View>
-                      <Text style={styles.episodeTitle}>{ep.name}</Text>
+                    <View style={{ flex: 1 }}>
+                      <Text numberOfLines={1} style={styles.episodeTitle}>{ep.name}</Text>
                       <Text style={styles.episodeDur}>45m</Text>
                     </View>
                   </TouchableOpacity>
@@ -313,8 +313,8 @@ const GuideScreen = ({ channels, epg, favorites, toggleFavorite }) => {
           isLooping
         />
         <LinearGradient colors={['transparent', '#000']} style={styles.spotlightGradient}>
-          <Text style={styles.spotlightTitle}>{selectedChannel?.name}</Text>
-          <Text style={styles.programTitle}>{currentProgram?.title || "Live Stream"}</Text>
+          <Text numberOfLines={1} style={styles.spotlightTitle}>{selectedChannel?.name}</Text>
+          <Text numberOfLines={1} style={styles.programTitle}>{currentProgram?.title || "Live Stream"}</Text>
           <Text numberOfLines={2} style={styles.programDesc}>{currentProgram?.description || "Watch live streaming coverage."}</Text>
           
           <View style={styles.actionRow}>
@@ -448,63 +448,63 @@ export default function App() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#000' },
   // Login
-  loginCard: { width: '85%', alignSelf: 'center', marginTop: height * 0.25, backgroundColor: 'rgba(20,20,20,0.9)', padding: 30, borderRadius: 20 },
-  loginTitle: { color: 'white', fontSize: 32, fontWeight: 'bold', textAlign: 'center' },
-  loginSubtitle: { color: '#aaa', textAlign: 'center', marginBottom: 30 },
-  input: { backgroundColor: '#333', color: 'white', padding: 15, borderRadius: 10, marginBottom: 15 },
-  button: { backgroundColor: '#e50914', padding: 15, borderRadius: 10, alignItems: 'center' },
-  buttonText: { color: 'white', fontWeight: 'bold', fontSize: 16 },
+  loginCard: { width: '88%', alignSelf: 'center', marginTop: height * 0.22, backgroundColor: 'rgba(22,22,26,0.92)', padding: 32, borderRadius: 28, borderWidth: 1, borderColor: 'rgba(255,255,255,0.1)', shadowColor: '#000', shadowOffset: { width: 0, height: 20 }, shadowOpacity: 0.5, shadowRadius: 40 },
+  loginTitle: { color: 'white', fontSize: 36, fontWeight: '700', textAlign: 'center', letterSpacing: -1 },
+  loginSubtitle: { color: 'rgba(255,255,255,0.5)', textAlign: 'center', marginBottom: 32, marginTop: 8, fontSize: 16, letterSpacing: -0.2 },
+  input: { backgroundColor: 'rgba(255,255,255,0.08)', color: 'white', padding: 18, borderRadius: 14, marginBottom: 14, fontSize: 16, borderWidth: 1, borderColor: 'rgba(255,255,255,0.08)' },
+  button: { backgroundColor: '#e50914', padding: 18, borderRadius: 14, alignItems: 'center', shadowColor: '#e50914', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.35, shadowRadius: 16 },
+  buttonText: { color: 'white', fontWeight: '700', fontSize: 17, letterSpacing: -0.3 },
   
   // Spotlight
-  spotlight: { height: height * 0.4, width: '100%', position: 'relative' },
-  spotlightGradient: { position: 'absolute', bottom: 0, left: 0, right: 0, padding: 20, paddingTop: 100 },
-  spotlightTitle: { color: 'white', fontSize: 32, fontWeight: 'bold' },
-  programTitle: { color: '#ddd', fontSize: 18, marginBottom: 5 },
-  programDesc: { color: '#aaa', fontSize: 12, marginBottom: 15 },
+  spotlight: { height: height * 0.42, width: '100%', position: 'relative' },
+  spotlightGradient: { position: 'absolute', bottom: 0, left: 0, right: 0, padding: 24, paddingTop: 120 },
+  spotlightTitle: { color: 'white', fontSize: 34, fontWeight: '700', letterSpacing: -0.8 },
+  programTitle: { color: 'rgba(255,255,255,0.85)', fontSize: 18, marginBottom: 6, marginTop: 6, fontWeight: '500' },
+  programDesc: { color: 'rgba(255,255,255,0.55)', fontSize: 13, marginBottom: 18, lineHeight: 18 },
   actionRow: { flexDirection: 'row', alignItems: 'center' },
-  playBtn: { flexDirection: 'row', backgroundColor: 'white', paddingHorizontal: 20, paddingVertical: 10, borderRadius: 5, alignItems: 'center', marginRight: 15 },
-  playBtnText: { color: 'black', fontWeight: 'bold', marginLeft: 5 },
-  favBtn: { padding: 10 },
+  playBtn: { flexDirection: 'row', backgroundColor: 'white', paddingHorizontal: 24, paddingVertical: 14, borderRadius: 12, alignItems: 'center', marginRight: 16, shadowColor: '#fff', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.2, shadowRadius: 12 },
+  playBtnText: { color: 'black', fontWeight: '700', marginLeft: 8, fontSize: 16, letterSpacing: -0.3 },
+  favBtn: { padding: 14, backgroundColor: 'rgba(255,255,255,0.12)', borderRadius: 12, borderWidth: 1, borderColor: 'rgba(255,255,255,0.15)' },
   
   // Guide
-  timeRuler: { height: 40, borderBottomWidth: 1, borderBottomColor: '#333', backgroundColor: '#111' },
-  timeSlot: { width: HOUR_WIDTH, paddingLeft: 10, justifyContent: 'center' },
-  timeText: { color: '#888', fontSize: 12 },
-  channelRow: { flexDirection: 'row', height: CHANNEL_HEIGHT, borderBottomWidth: 1, borderBottomColor: '#222' },
-  channelLogoContainer: { width: 80, justifyContent: 'center', alignItems: 'center', backgroundColor: '#111', borderRightWidth: 1, borderRightColor: '#333' },
-  channelLogo: { width: 50, height: 50, resizeMode: 'contain' },
-  programCell: { justifyContent: 'center', padding: 10, borderRightWidth: 1, borderRightColor: '#222', backgroundColor: '#1a1a1a' },
-  cellTitle: { color: '#eee', fontSize: 14, fontWeight: 'bold' },
-  cellTime: { color: '#888', fontSize: 12 },
+  timeRuler: { height: 44, borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.08)', backgroundColor: 'rgba(18,18,22,0.95)' },
+  timeSlot: { width: HOUR_WIDTH, paddingLeft: 14, justifyContent: 'center' },
+  timeText: { color: 'rgba(255,255,255,0.4)', fontSize: 12, fontWeight: '500' },
+  channelRow: { flexDirection: 'row', height: CHANNEL_HEIGHT, borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.06)' },
+  channelLogoContainer: { width: 80, justifyContent: 'center', alignItems: 'center', backgroundColor: 'rgba(18,18,22,0.98)', borderRightWidth: 1, borderRightColor: 'rgba(255,255,255,0.08)' },
+  channelLogo: { width: 48, height: 48, resizeMode: 'contain', borderRadius: 10 },
+  programCell: { justifyContent: 'center', padding: 12, borderRightWidth: 1, borderRightColor: 'rgba(255,255,255,0.06)', backgroundColor: 'rgba(28,28,35,0.8)' },
+  cellTitle: { color: '#fff', fontSize: 14, fontWeight: '600', letterSpacing: -0.2 },
+  cellTime: { color: 'rgba(255,255,255,0.4)', fontSize: 11, marginTop: 2, fontWeight: '500' },
   
   // VOD
-  vodCard: { flex: 1/3, aspectRatio: 2/3, margin: 5 },
-  vodImage: { width: '100%', height: '100%', borderRadius: 5 },
-  cardFavIcon: { position: 'absolute', top: 5, right: 5, backgroundColor: 'rgba(0,0,0,0.7)', borderRadius: 10, padding: 3 },
+  vodCard: { flex: 1/3, aspectRatio: 2/3, margin: 6, borderRadius: 14, overflow: 'hidden', shadowColor: '#000', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.35, shadowRadius: 16 },
+  vodImage: { width: '100%', height: '100%', borderRadius: 14, backgroundColor: 'rgba(28,28,35,0.9)' },
+  cardFavIcon: { position: 'absolute', top: 8, right: 8, backgroundColor: 'rgba(0,0,0,0.6)', borderRadius: 14, padding: 6 },
   
   // Modal
   modalContainer: { flex: 1, paddingTop: 50 },
-  modalContent: { padding: 20 },
-  modalClose: { position: 'absolute', top: 0, right: 20, zIndex: 10, backgroundColor: 'rgba(0,0,0,0.5)', borderRadius: 20, padding: 8 },
-  modalImage: { width: '100%', aspectRatio: 16/9, borderRadius: 10 },
-  modalTitle: { color: 'white', fontSize: 28, fontWeight: 'bold', marginTop: 15 },
-  metaRow: { flexDirection: 'row', marginVertical: 10 },
-  matchText: { color: '#46d369', fontWeight: 'bold', marginRight: 10 },
-  groupText: { color: '#aaa' },
-  descText: { color: '#ccc', lineHeight: 20, marginBottom: 20 },
-  favBtnText: { color: 'white', marginLeft: 5, fontWeight: 'bold' },
-  sectionHeader: { color: 'white', fontSize: 18, fontWeight: 'bold', marginBottom: 10 },
-  episodeRow: { flexDirection: 'row', paddingVertical: 15, borderBottomWidth: 1, borderBottomColor: '#333', alignItems: 'center' },
-  episodeNum: { color: '#aaa', width: 30, fontSize: 16 },
-  episodeTitle: { color: 'white', fontWeight: 'bold', fontSize: 16 },
-  episodeDur: { color: '#888', fontSize: 12 },
+  modalContent: { padding: 24 },
+  modalClose: { position: 'absolute', top: 0, right: 24, zIndex: 10, backgroundColor: 'rgba(255,255,255,0.12)', borderRadius: 24, padding: 12, borderWidth: 1, borderColor: 'rgba(255,255,255,0.15)' },
+  modalImage: { width: '100%', aspectRatio: 16/9, borderRadius: 18, backgroundColor: 'rgba(28,28,35,0.9)' },
+  modalTitle: { color: 'white', fontSize: 30, fontWeight: '700', marginTop: 20, letterSpacing: -0.8 },
+  metaRow: { flexDirection: 'row', marginVertical: 12, alignItems: 'center' },
+  matchText: { color: '#34d399', fontWeight: '700', marginRight: 14, fontSize: 15, backgroundColor: 'rgba(52,211,153,0.12)', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 8 },
+  groupText: { color: 'rgba(255,255,255,0.5)', fontSize: 15 },
+  descText: { color: 'rgba(255,255,255,0.65)', lineHeight: 24, marginBottom: 24, fontSize: 15 },
+  favBtnText: { color: 'white', marginLeft: 8, fontWeight: '600', fontSize: 15 },
+  sectionHeader: { color: 'white', fontSize: 20, fontWeight: '700', marginBottom: 14, letterSpacing: -0.3 },
+  episodeRow: { flexDirection: 'row', paddingVertical: 18, borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.08)', alignItems: 'center' },
+  episodeNum: { color: 'rgba(255,255,255,0.4)', width: 36, fontSize: 17, fontWeight: '600' },
+  episodeTitle: { color: 'white', fontWeight: '600', fontSize: 16, letterSpacing: -0.2 },
+  episodeDur: { color: 'rgba(255,255,255,0.4)', fontSize: 13, marginTop: 2 },
   
   // Player
-  closeBtn: { position: 'absolute', top: 40, left: 20, padding: 10 },
+  closeBtn: { position: 'absolute', top: 48, left: 24, padding: 12, backgroundColor: 'rgba(0,0,0,0.5)', borderRadius: 24 },
   
   // Tab Bar
-  tabBar: { flexDirection: 'row', backgroundColor: '#111', paddingBottom: 20, paddingTop: 10, borderTopWidth: 1, borderTopColor: '#333' },
+  tabBar: { flexDirection: 'row', backgroundColor: 'rgba(18,18,22,0.98)', paddingBottom: 28, paddingTop: 14, borderTopWidth: 1, borderTopColor: 'rgba(255,255,255,0.08)', shadowColor: '#000', shadowOffset: { width: 0, height: -8 }, shadowOpacity: 0.2, shadowRadius: 16 },
   tabItem: { flex: 1, alignItems: 'center' },
-  tabLabel: { color: '#71717a', fontSize: 10, marginTop: 4 },
-  tabLabelActive: { color: '#e50914' },
+  tabLabel: { color: 'rgba(255,255,255,0.4)', fontSize: 10, marginTop: 6, fontWeight: '500' },
+  tabLabelActive: { color: '#e50914', fontWeight: '600' },
 });
