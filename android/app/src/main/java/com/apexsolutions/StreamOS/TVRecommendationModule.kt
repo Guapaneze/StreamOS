@@ -88,7 +88,7 @@ class TVRecommendationModule(reactContext: ReactApplicationContext) :
                 
                 // Add new programs
                 for (i in 0 until programs.size()) {
-                    val program = programs.getMap(i)
+                    val program = programs.getMap(i) ?: continue
                     addProgramToChannel(context, channelIdLong, program)
                 }
                 
